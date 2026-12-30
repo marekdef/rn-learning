@@ -133,7 +133,11 @@ export default function App() {
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionLabel}>{sectionTitle}</Text>
               {filter !== 'all' && (
-                <Pressable onPress={() => setFilter('all')} hitSlop={8}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => setFilter('all')}
+                  hitSlop={8}
+                >
                   <Text style={styles.showAllText}>Show All</Text>
                 </Pressable>
               )}

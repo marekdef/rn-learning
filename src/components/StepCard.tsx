@@ -13,6 +13,7 @@ export function StepCard({ step, onToggleStatus }: StepCardProps) {
 
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={() => onToggleStatus(step.id)}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
