@@ -17,6 +17,8 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,
