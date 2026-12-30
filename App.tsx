@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -14,10 +14,21 @@ import {
   StepStatus,
 } from './src/types/learning';
 
+type StatusBanner = {
+  id: number;
+  message: string;
+};
+
 export default function App() {
   const [steps, setSteps] = useState<LearningStep[]>(INITIAL_STEPS);
   const [filter, setFilter] = useState<StatusFilter>('all');
-  const [statusBanner, setStatusBanner] = useState<string | null>(null);
+  const [statusBanner, setStatusBanner] = useState<StatusBanner | null>(null);
+  const bannerIdRef = useRef(0);
+
+  function showBanner(message: string) {
+    bannerIdRef.current += 1;
+    setStatusBanner({ id: bannerIdRef.current, message });
+  }
 
   useEffect(() => {
     if (statusBanner === null) {
@@ -58,9 +69,9 @@ export default function App() {
 
     const allCompleted = updatedSteps.every((step) => step.status === 'done');
     if (allCompleted) {
-      setStatusBanner(`All ${updatedSteps.length} steps completed!`);
+      showBanner(`All ${updatedSteps.length} steps completed!`);
     } else {
-      setStatusBanner(
+      showBanner(
         `Step ${target.number} marked ${STATUS_META[nextStatus].label}`
       );
     }
@@ -73,7 +84,7 @@ export default function App() {
   function handleReset() {
     setSteps(INITIAL_STEPS);
     setFilter('all');
-    setStatusBanner('Progress reset to Step 3 defaults');
+    showBanner('Progress reset to Step 3 defaults');
   }
 
   return (
@@ -121,7 +132,7 @@ export default function App() {
 
           {statusBanner !== null && (
             <View style={styles.banner}>
-              <Text style={styles.bannerText}>{statusBanner}</Text>
+              <Text style={styles.bannerText}>{statusBanner.message}</Text>
             </View>
           )}
 

@@ -45,13 +45,20 @@ Both components hold **no state** — they render from props and report events u
 
 ### State (`useState`)
 ```tsx
+type StatusBanner = {
+  id: number;
+  message: string;
+};
+
 const [steps, setSteps] = useState<LearningStep[]>(INITIAL_STEPS);
 const [filter, setFilter] = useState<StatusFilter>('all');
-const [statusBanner, setStatusBanner] = useState<string | null>(null);
+const [statusBanner, setStatusBanner] = useState<StatusBanner | null>(null);
+const bannerIdRef = useRef(0);
 ```
 - Analogous to `var steps by remember { mutableStateOf(...) }`.
 - Calling `setSteps(...)` schedules a re-render (like Compose recomposition).
 - **Rule of Hooks:** always call hooks at the top level of the component, never inside `if` or loops — React identifies hooks by call order (similar to Compose's slot table).
+- **Why `{ id, message }` instead of a plain `string`?** React compares state and `useEffect` dependencies with `Object.is`. If the user taps **Reset Progress** twice with the same message string, a plain string wouldn't change and the 2.5s timeout wouldn't restart. Incrementing `bannerIdRef.current` creates a fresh object identity every time without triggering an extra render for the counter itself.
 
 ### Side Effects & Cleanup (`useEffect`)
 ```tsx
