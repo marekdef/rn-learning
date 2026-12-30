@@ -102,6 +102,7 @@ export default function App() {
 
           <View style={styles.footer}>
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.primaryButton,
                 pressed && styles.primaryButtonPressed,
