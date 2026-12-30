@@ -2,6 +2,18 @@
 
 Incremental React Native learning project (Expo + TypeScript) tailored for a Senior Android Developer.
 
+## Prerequisites
+
+- **Node.js 24 LTS** — pinned in [`.nvmrc`](.nvmrc) (auto-switched by `mise`, or run `nvm use`)
+- **Android Emulator** (Android SDK / `adb`) and/or **iOS Simulator** (Xcode on macOS)
+
+Install dependencies and check your environment:
+
+```bash
+npm install
+npx expo-doctor
+```
+
 ## Quick Start
 
 Install dependencies and start the Metro dev server:
