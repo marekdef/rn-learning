@@ -27,7 +27,7 @@ No — your TypeScript/JSX is **not** compiled into Kotlin or Java.
 ## Expo Go vs. Development Builds
 
 - **Expo Go:** Pre-built native APK/IPA published by Expo containing the React Native runtime plus standard Expo modules (camera, safe area, status bar, sensors). Best for fast learning (Steps 1–6) with zero Gradle/Xcode/CocoaPods wait times.
-- **Development Build** (`npx expo run:android` / `npx expo run:ios` or `eas build`): Required once you add custom native Kotlin/Swift code or third-party native SDKs not bundled in Expo Go (e.g., native Firebase, MMKV, Bluetooth). It compiles your own APK/IPA while keeping the exact same Metro + Fast Refresh workflow.
+- **Development Build** (`npx expo run:android` / `npx expo run:ios`, or `npx eas-cli@latest build:configure` followed by `npx eas-cli@latest build --profile development`): Required once you add custom native Kotlin/Swift code or third-party native SDKs not bundled in Expo Go (e.g., native Firebase, MMKV, Bluetooth). It compiles your own APK/IPA while keeping the same Metro + Fast Refresh workflow.
 
 ## Metro & Fast Refresh
 
@@ -43,5 +43,5 @@ npm start
   - Press **`a`** in Metro → open on **Android Emulator**
   - Press **`i`** in Metro → open on **iOS Simulator**
   - Press **`r`** in Metro → full JS reload (`npx expo start -c` clears Metro's cache)
-  - Android Emulator Dev Menu: **`Cmd + M`** (double-tap **`R`** to reload)
+  - Android Emulator Dev Menu: **`Cmd + M`** on macOS / **`Ctrl + M`** on Windows & Linux (double-tap **`R`** to reload)
   - iOS Simulator Dev Menu: **`Cmd + D`** (**`Cmd + R`** to reload)
