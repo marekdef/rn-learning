@@ -4,9 +4,10 @@ Incremental React Native learning project (Expo + TypeScript) tailored for a Sen
 
 ## Quick Start
 
-Start the Metro dev server:
+Install dependencies and start the Metro dev server:
 
 ```bash
+npm ci
 npm start
 ```
 
