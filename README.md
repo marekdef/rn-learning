@@ -7,10 +7,9 @@ Incremental React Native learning project (Expo + TypeScript) tailored for a Sen
 - **Node.js 24 LTS** — pinned in [`.nvmrc`](.nvmrc) (auto-switched by `mise`, or run `nvm use`)
 - **Android Emulator** (Android SDK / `adb`) and/or **iOS Simulator** (Xcode on macOS)
 
-Install dependencies and check your environment:
+Check your environment after installing dependencies:
 
 ```bash
-npm install
 npx expo-doctor
 ```
 
