@@ -4,7 +4,7 @@ Incremental React Native learning project (Expo + TypeScript) tailored for a Sen
 
 ## Prerequisites
 
-- **Node.js 24 LTS** — pinned in [`mise.toml`](mise.toml) (auto-switched by `mise`) and [`.nvmrc`](.nvmrc) (for `nvm use`)
+- **Node.js 24 LTS (`>=24.3.0 <25`)** — pinned in [`mise.toml`](mise.toml) (auto-switched by `mise`) and [`.nvmrc`](.nvmrc) (for `nvm use`)
 - **Android Emulator** (Android SDK / `adb`) and/or **iOS Simulator** (Xcode on macOS)
 
 Check your environment after installing dependencies:
