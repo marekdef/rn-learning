@@ -6,7 +6,7 @@
 
 | File | Role in React Native / Expo | Closest Android Equivalent |
 | --- | --- | --- |
-| [`package.json`](../package.json) | Dependencies, devDeps, and npm scripts (`start`, `android`, `ios`, `web`) | `app/build.gradle.kts` + version catalog |
+| [`package.json`](../package.json) | Dependencies, devDeps, and npm scripts (`start`, `android`, `ios`) | `app/build.gradle.kts` + version catalog |
 | [`app.json`](../app.json) | App name, orientation, icons, splash, and iOS/Android config | `AndroidManifest.xml` + `Info.plist` + `defaultConfig` |
 | [`tsconfig.json`](../tsconfig.json) | TypeScript compiler config (`strict: true`, extends `expo/tsconfig.base`) | Kotlin compiler options |
 | [`index.ts`](../index.ts) | Calls `registerRootComponent(App)` to mount the JS root into the native shell | `MainActivity.onCreate` → `setContent { ... }` |
